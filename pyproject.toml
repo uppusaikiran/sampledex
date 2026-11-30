@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sampledex"
+version = "2.0.0"
+description = "Catch, catalogue and search malware samples: sealed AES storage, a searchable index, variant hunting, YARA and triage enrichment."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "Saikiran Uppu" }]
+keywords = ["malware", "sample-management", "malware-zoo", "threat-intel", "yara", "tlsh", "dfir"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Information Technology",
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+]
+dependencies = ["pyzipper>=0.3.6"]
+
+[project.optional-dependencies]
+similarity = ["py-tlsh>=4.7"]
+pe = ["pefile>=2023.2.7"]
+yara = ["yara-python>=4.3"]
+all = ["sampledex[similarity,pe,yara]"]
+dev = ["sampledex[all]", "pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+sampledex = "sampledex.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/uppusaikiran/sampledex"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sampledex"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
