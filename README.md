@@ -1,3 +1,5 @@
+<img src="assets/logo.svg" width="96" height="96" alt="sampledex logo: a bug in a sealed jar">
+
 # sampledex
 
 **Catch, catalogue and search malware samples.** A local vault for analysts: every sample is
